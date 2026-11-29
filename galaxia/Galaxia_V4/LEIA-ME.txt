@@ -1,0 +1,34 @@
+GALAXIA ESPIRAL — VERSAO 4
+Unity 6000.5.5f1 | Built-in Render Pipeline
+
+COMO ABRIR
+1. Extraia o ZIP inteiro em uma pasta local.
+2. No Unity Hub, clique em Add > Add project from disk e selecione a pasta Galaxia_V4 (a que contém Assets, Packages e ProjectSettings).
+3. Abra usando Unity 6000.5.5f1. Aguarde a importação e compilação inicial.
+4. A cena é gerada automaticamente. Caso não abra, use o menu superior Galaxia > Abrir cena.
+5. Abra a aba Game e pressione Play.
+6. A cena fica salva em Assets/GalaxiaGerada/Galaxia.unity e é incluída nas cenas de build.
+
+VERSAO 4
+Baseada na estrutura que já funcionou nas versões anteriores, mas com nova paleta de cores: braços turquesa e azul-ciano, nuvens com leve magenta e núcleo cobre-rosado. Também há uma inclinação um pouco diferente e enquadramento ligeiramente mais próximo.
+
+COMO FUNCIONA
+- 18 Particle Systems nativos: estrelas de fundo, gás, poeira, estrelas orbitais e núcleo.
+- Main: velocidade inicial zero, longa vida; Emission: um Burst inicial.
+- Shape: Mesh / Vertex. As malhas são apenas pontos de emissão, não são objetos renderizados. Não há MeshRenderer na cena.
+- Velocity over Lifetime: Orbital Z faz as partículas orbitarem em torno do centro.
+- Renderer: Billboard e materiais de partículas com texturas radiais simples, geradas proceduralmente. Nenhuma fotografia da galáxia é usada no projeto.
+- A cena contém somente câmera, grupos vazios e Particle Systems. Nenhum script é necessário durante o Play.
+- Assets/Editor/MontarGalaxia.cs é um utilitário de montagem exclusivamente do editor. Depois de a cena ser criada, salva e testada, ele pode ser removido se desejar entregar apenas a cena e seus recursos.
+- Os sistemas têm duração e vida de 3600 segundos. Pare e reinicie o Play para reiniciar a simulação.
+
+AJUSTES
+- Para aumentar/reduzir a velocidade de rotação, altere Orbital Z em Velocity over Lifetime nos sistemas da galáxia (use o mesmo valor para preservar a espiral).
+- Para alterar brilho, ajuste Start Color e seu alfa.
+- Para alterar a inclinação, selecione o objeto Galaxia Espiral - M88.
+- Para aumentar o número de partículas, altere o Burst e Max Particles.
+- Para reduzir o custo de renderização, reduza primeiro a quantidade de partículas de gás e o tamanho delas.
+- A câmera ortográfica usa fundo escuro. O material foi configurado para o Built-in Render Pipeline, não URP/HDRP.
+
+VALIDACAO
+O projeto foi preparado para a versão indicada, mas o editor Unity não estava disponível no ambiente de criação. A compilação, a execução e o resultado visual final precisam ser verificados na sua máquina. A mudança principal desta V4 foi a paleta de cores; mantive a mesma lógica geral que já funcionou para você.
